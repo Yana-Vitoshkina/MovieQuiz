@@ -102,17 +102,23 @@
                                     </stackView>
                                 </subviews>
                             </stackView>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="A3U-Ad-WtL">
+                                <rect key="frame" x="186.66666666666666" y="416" width="20" height="20"/>
+                            </activityIndicatorView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" name="YP Black (iOS)"/>
                         <constraints>
+                            <constraint firstItem="A3U-Ad-WtL" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="Ge5-O5-bGy"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="ybX-SA-kqb" secondAttribute="trailing" constant="20" id="S2n-2d-8gv"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="ybX-SA-kqb" secondAttribute="bottom" id="Tgk-b2-Hcw"/>
+                            <constraint firstItem="A3U-Ad-WtL" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="ZQ6-xA-owz"/>
                             <constraint firstItem="ybX-SA-kqb" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="j7g-bV-hnS"/>
                             <constraint firstItem="ybX-SA-kqb" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="10" id="kZ9-Ya-MfK"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="activityIndicator" destination="A3U-Ad-WtL" id="y5G-9g-w5p"/>
                         <outlet property="counterLabel" destination="OkR-iU-tdD" id="cTL-qC-bjz"/>
                         <outlet property="imageView" destination="Pzx-Tu-kL1" id="VRJ-jf-aCO"/>
                         <outlet property="noButton" destination="tBE-Xd-hfr" id="OnB-Jr-5Y6"/>
