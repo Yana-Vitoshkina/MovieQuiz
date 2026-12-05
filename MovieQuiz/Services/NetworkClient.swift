@@ -6,12 +6,13 @@
 //
 import Foundation
 
+enum NetworkError: Error {
+    case codeError
+    case serverError
+}
+
 /// Отвечает за загрузку данных по URL
 struct NetworkClient {
-    
-    private enum NetworkError: Error {
-        case codeError
-    }
     
     func fetch(url: URL, handler: @escaping (Result<Data, Error>) -> Void) {
         let request = URLRequest(url: url)
