@@ -12,8 +12,12 @@ protocol MoviesLoading {
 
 struct MoviesLoader: MoviesLoading {
     // MARK: - NetworkClient
-    private let networkClient = NetworkClient()
-    private let decoder = JSONDecoder()
+     private let networkClient: NetworkRouting
+     private let decoder = JSONDecoder()
+     
+     init(networkClient: NetworkRouting = NetworkClient()) {
+         self.networkClient = networkClient
+    }
     
     // MARK: - URL
     private var mostPopularMoviesUrl: URL {
@@ -38,7 +42,6 @@ struct MoviesLoader: MoviesLoading {
                     
                     handler(.success(mostPopularMovies))
                 } catch {
-                    print(error)
                     handler(.failure(error))
                 }
             case .failure(let error):

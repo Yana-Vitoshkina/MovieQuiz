@@ -97,9 +97,10 @@ final class QuestionFactory: QuestionFactoryProtocol {
             }
                
             let text = "Рейтинг этого фильма больше чем 8.5?"
-            let correctAnswer = movie.rating > 8.5
+            let rating = Double(movie.rating) ?? 0.0
+            let correctAnswer = rating > 8.5
                
-            let question = QuizQuestion(imageData: imageData,
+            let question = QuizQuestion(image: imageData,
                                         text: text,
                                         correctAnswer: correctAnswer)
                
