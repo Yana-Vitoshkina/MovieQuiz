@@ -8,7 +8,7 @@ import UIKit
 
 // вью модель для состояния "Вопрос показан"
 struct QuizStepViewModel {
-    // картинка с афишей фильма с типом UIImage
+    // картинка с афишей фильма
     let image: UIImage
     // вопрос о рейтинге квиза
     let question: String

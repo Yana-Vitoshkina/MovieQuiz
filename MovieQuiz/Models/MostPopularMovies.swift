@@ -9,13 +9,29 @@ import Foundation
 struct MostPopularMovies: Codable {
     let errorMessage: String?
     let items: [MostPopularMovie]
+    
 }
 
 struct MostPopularMovie: Codable {
     let title: String
-    let rating: Double
+    let rating: String
     let imageURL: URL
 
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        
+        title = try container.decode(String.self, forKey: .title)
+        
+        if let ratingString = try? container.decode(String.self, forKey: .rating) {
+            rating = ratingString                       // формат заглушки: "7.2"
+        } else {
+            let ratingNumber = try container.decode(Double.self, forKey: .rating)
+            rating = String(ratingNumber)               // формат API: 8 → "8.0"
+        }
+        
+        imageURL = try container.decode(URL.self, forKey: .imageURL)
+    }
+    
     var resizedImageURL: URL {
         // создаем строку из адреса
         let urlString = imageURL.absoluteString
